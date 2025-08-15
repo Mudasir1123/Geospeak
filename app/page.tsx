@@ -1,103 +1,63 @@
-import Image from "next/image";
+import type { Metadata } from "next"
+import { SiteHeader } from "@/components/site-header"
+import Link from "next/link"
+import { Button } from "@/components/ui/button"
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "GeoSpeak — Language Master",
+  description: "Context-aware translations with Gemini AI, Turso storage, mic dictation, and history.",
+}
+
+export default function HomePage() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
+      <SiteHeader />
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-tr from-violet-600 via-fuchsia-600 to-emerald-600 opacity-90 animate-gradient-shift" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(255,255,255,0.18),transparent)]" />
+        <div className="relative mx-auto max-w-6xl px-4 py-24 text-white">
+          <h1 className="text-balance text-4xl font-extrabold tracking-tight sm:text-5xl animate-fade-in-up">
+            Break Language Barriers with AI
+          </h1>
+          <p className="mt-4 max-w-2xl text-white/90 animate-fade-in-up animate-delay-200">
+            Translate text instantly with advanced AI. Connect with the world in over 100 languages with precision and
+            context.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3 animate-fade-in-up animate-delay-400">
+            <Button asChild variant="secondary" className="font-semibold hover-lift">
+              <Link href="/translate">Start Translating</Link>
+            </Button>
+            <Button asChild variant="ghost" className="text-white hover:text-white hover-scale">
+              <a href="#how-it-works">Learn More</a>
+            </Button>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+      </section>
+
+      <section id="how-it-works" className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="text-center text-2xl font-bold animate-fade-in-up">How it works</h2>
+        <p className="mx-auto mt-2 max-w-3xl text-center text-muted-foreground animate-fade-in-up animate-delay-100">
+          This app uses a Backend-for-Frontend layer with Next.js Route Handlers to securely call Gemini for translation
+          and embeddings, and Turso for storage. It also supports microphone dictation and text-to-speech. [Learn more
+          in docs]
+        </p>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="rounded-xl border bg-white p-6 shadow-sm hover-lift animate-fade-in-up animate-delay-200">
+            <h3 className="font-semibold">AI Translation</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Gemini provides high-quality, context-aware translations.
+            </p>
+          </div>
+          <div className="rounded-xl border bg-white p-6 shadow-sm hover-lift animate-fade-in-up animate-delay-300">
+            <h3 className="font-semibold">Turso Storage</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Low-latency libSQL database for history and auth.</p>
+          </div>
+          <div className="rounded-xl border bg-white p-6 shadow-sm hover-lift animate-fade-in-up animate-delay-400">
+            <h3 className="font-semibold">Mic + TTS</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Dictate input and listen to results with one click.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  )
 }
